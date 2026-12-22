@@ -262,6 +262,174 @@ max-width:90%;
 .main{margin:0;width:100%}
 .content{padding:0}
 }
+  /* ===================================
+   FAQ & HELP CENTER
+=================================== */
+
+#faq {
+  padding: 24px;
+}
+
+#faq .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+#faq .page-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+#faq .page-header p {
+  color: #777;
+  margin: 0;
+}
+
+.faq-icon {
+  font-size: 35px;
+  background: #f1f1f1;
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.faq-welcome {
+  background: #171717;
+  color: white;
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+}
+
+.faq-welcome h2 {
+  font-size: 23px;
+  margin: 0 0 8px;
+}
+
+.faq-welcome p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+#faqSearch {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  margin-top: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  background: white;
+  color: #111;
+}
+
+#faqSearch:focus {
+  border-color: #888;
+}
+
+.faq-categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 5px 0 15px;
+  margin-bottom: 12px;
+}
+
+.faq-category {
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #333;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.faq-category.active {
+  background: #171717;
+  color: white;
+  border-color: #171717;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  border: 1px solid #e5e5e5;
+  border-radius: 13px;
+  background: white;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border: none;
+  background: transparent;
+  color: #171717;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-question span:last-child {
+  font-size: 20px;
+  color: #777;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 17px 17px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+.faq-contact {
+  margin-top: 25px;
+  padding: 22px;
+  background: #f2f2f2;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.faq-contact h3 {
+  margin: 0 0 8px;
+}
+
+.faq-contact p {
+  color: #666;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  #faq {
+    padding: 15px;
+  }
+
+  .faq-welcome {
+    padding: 20px;
+  }
+
+  .faq-welcome h2 {
+    font-size: 20px;
+  }
+}
 </style>
 </head>
 
@@ -303,6 +471,9 @@ max-width:90%;
 <button data-page="lineup" onclick="navigate('lineup',this)"><span>☷</span>Line-Up</button>
 <button data-page="reports" onclick="navigate('reports',this)"><span>▧</span>Reports</button>
 <button data-page="settings" onclick="navigate('settings',this)"><span>⚙</span>Settings</button>
+<button data-page="faq" onclick="navigate('faq',this)">
+<span>❔</span>FAQ & Help Center
+</button> 
 <button onclick="openAdminTools()"><span>🛡</span>Admin Tools</button>
 </nav>
 <div class="side-bottom">🟢 Firebase Connected</div>
@@ -646,6 +817,47 @@ max-width:90%;
 <span>🟢 <span id="connection">Connecting...</span></span>
 <span>Paluwagan Management System v2.0</span>
 </footer>
+  <!-- FAQ PAGE -->
+<section class="page" id="faq">
+
+  <div class="page-header">
+    <div>
+      <h1>Help Center</h1>
+      <p>Frequently Asked Questions</p>
+    </div>
+    <span class="faq-icon">❔</span>
+  </div>
+
+  <div class="faq-welcome">
+    <h2>How can we help you?</h2>
+    <p>Find answers to your questions about the Paluwagan System.</p>
+
+    <input
+      type="search"
+      id="faqSearch"
+      placeholder="Search your question..."
+    >
+  </div>
+
+  <div class="faq-categories">
+    <button class="faq-category active" onclick="filterFAQ('all',this)">All</button>
+    <button class="faq-category" onclick="filterFAQ('membership',this)">Membership</button>
+    <button class="faq-category" onclick="filterFAQ('contributions',this)">Contributions</button>
+    <button class="faq-category" onclick="filterFAQ('distribution',this)">Distribution</button>
+    <button class="faq-category" onclick="filterFAQ('loans',this)">Loans</button>
+    <button class="faq-category" onclick="filterFAQ('security',this)">Account & Security</button>
+  </div>
+
+  <div class="faq-list" id="faqList">
+    <!-- FAQ questions will be added here -->
+  </div>
+
+  <div class="faq-contact">
+    <h3>Still need help?</h3>
+    <p>Contact your Paluwagan Administrator for assistance.</p>
+  </div>
+
+</section>
 </main>
 </div>
 
@@ -1258,7 +1470,358 @@ else document.querySelector(`[data-page="${page}"]`)?.classList.add("active");
 
 window.scrollTo(0,0);
 };
+  
+/* ===================================
+   FAQ & HELP CENTER
+=================================== */
+/* ===================================
+   FAQ LANGUAGE TRANSLATIONS
+=================================== */
 
+const faqTranslations = {
+  en: {
+    title: "Help Center",
+    subtitle: "Frequently Asked Questions",
+    welcome: "How can we help you?",
+    description: "Find answers to your questions about the Paluwagan System.",
+    search: "Search your question...",
+    all: "All",
+    membership: "Membership",
+    contributions: "Contributions",
+    distribution: "Distribution",
+    loans: "Loans",
+    security: "Account & Security",
+    noResults: "No results found",
+    noMatch: "No FAQ matches your search.",
+    needHelp: "Still need help?",
+    contact: "Contact your Paluwagan Administrator for assistance."
+  },
+  fil: {
+    title: "Sentro ng Tulong",
+    subtitle: "Mga Madalas Itanong",
+    welcome: "Paano ka namin matutulungan?",
+    description: "Hanapin ang sagot sa iyong mga tanong tungkol sa Paluwagan System.",
+    search: "Hanapin ang iyong tanong...",
+    all: "Lahat",
+    membership: "Membership",
+    contributions: "Mga Hulog",
+    distribution: "Pamamahagi",
+    loans: "Mga Pautang",
+    security: "Account at Seguridad",
+    noResults: "Walang nahanap",
+    noMatch: "Walang FAQ na tumutugma sa iyong hinahanap.",
+    needHelp: "Kailangan mo pa ba ng tulong?",
+    contact: "Makipag-ugnayan sa Administrator ng Paluwagan para sa tulong."
+  },
+  ceb: {
+    title: "Sentro sa Tabang",
+    subtitle: "Mga Kanunay nga Pangutana",
+    welcome: "Unsaon namo pagtabang kanimo?",
+    description: "Pangitaa ang tubag sa imong mga pangutana bahin sa Paluwagan System.",
+    search: "Pangitaa ang imong pangutana...",
+    all: "Tanan",
+    membership: "Pagkamiyembro",
+    contributions: "Mga Kontribusyon",
+    distribution: "Pag-apod-apod",
+    loans: "Mga Pahulam",
+    security: "Account ug Seguridad",
+    noResults: "Walay nakit-an",
+    noMatch: "Walay FAQ nga motakdo sa imong gipangita.",
+    needHelp: "Kinahanglan pa ba ka og tabang?",
+    contact: "Kontaka ang Administrator sa Paluwagan alang sa tabang."
+  },
+  war: {
+    title: "Sentro han Bulig",
+    subtitle: "Mga Agsob nga Pakiana",
+    welcome: "Paonan-o ka namon mabubuligan?",
+    description: "Bilnga an baton ha imo mga pakiana mahitungod han Paluwagan System.",
+    search: "Bilnga an imo pakiana...",
+    all: "Ngatanan",
+    membership: "Pagkamiyembro",
+    contributions: "Mga Kontribusyon",
+    distribution: "Panaghatag",
+    loans: "Mga Utang",
+    security: "Account ngan Seguridad",
+    noResults: "Waray nakit-an",
+    noMatch: "Waray FAQ nga nagtutugma ha imo ginbibiling.",
+    needHelp: "Nangangaro ka pa ba hin bulig?",
+    contact: "Kontaka an Administrator han Paluwagan para hin bulig."
+  },
+  es: {
+    title: "Centro de ayuda",
+    subtitle: "Preguntas frecuentes",
+    welcome: "¿Cómo podemos ayudarte?",
+    description: "Encuentra respuestas sobre el sistema de Paluwagan.",
+    search: "Buscar tu pregunta...",
+    all: "Todo",
+    membership: "Membresía",
+    contributions: "Contribuciones",
+    distribution: "Distribución",
+    loans: "Préstamos",
+    security: "Cuenta y seguridad",
+    noResults: "No se encontraron resultados",
+    noMatch: "Ninguna pregunta coincide con tu búsqueda.",
+    needHelp: "¿Necesitas más ayuda?",
+    contact: "Contacta al administrador de Paluwagan para recibir ayuda."
+  },
+  fr: {
+    title: "Centre d'aide",
+    subtitle: "Questions fréquentes",
+    welcome: "Comment pouvons-nous vous aider ?",
+    description: "Trouvez des réponses à vos questions sur le système Paluwagan.",
+    search: "Rechercher votre question...",
+    all: "Tout",
+    membership: "Adhésion",
+    contributions: "Cotisations",
+    distribution: "Distribution",
+    loans: "Prêts",
+    security: "Compte et sécurité",
+    noResults: "Aucun résultat",
+    noMatch: "Aucune question ne correspond à votre recherche.",
+    needHelp: "Besoin d'aide supplémentaire ?",
+    contact: "Contactez l'administrateur Paluwagan pour obtenir de l'aide."
+  }
+};
+
+const faqData = [
+  
+{
+category:"membership",
+question:"Paano ako magiging miyembro ng Paluwagan?",
+answer:"Makipag-ugnayan sa Administrator upang malaman ang mga requirements, contribution amount, schedule, at mga patakaran bago sumali sa Paluwagan."
+},
+
+{
+category:"membership",
+question:"Paano ko malalaman kung rehistrado na ako?",
+answer:"Magtanong sa Administrator upang makumpirma kung naidagdag na ang iyong pangalan sa listahan ng mga miyembro."
+},
+
+{
+category:"membership",
+question:"Maaari ba akong magpalit ng personal information?",
+answer:"Makipag-ugnayan sa Administrator kung kailangan mong baguhin ang iyong pangalan o iba pang personal information."
+},
+
+{
+category:"membership",
+question:"Ano ang gagawin ko kung mali ang aking pangalan o impormasyon?",
+answer:"Ipaalam agad sa Administrator upang masuri at maitama ang iyong impormasyon."
+},
+
+{
+category:"contributions",
+question:"Ano ang contribution o hulog?",
+answer:"Ito ang halagang regular na ibinibigay ng bawat miyembro ayon sa napagkasunduang halaga at schedule ng Paluwagan."
+},
+
+{
+category:"contributions",
+question:"Paano ko malalaman kung magkano ang aking hulog?",
+answer:"Sundin ang contribution amount na napagkasunduan ng grupo. Maaari kang magtanong sa Administrator kung hindi ka sigurado sa iyong babayaran."
+},
+
+{
+category:"contributions",
+question:"Ano ang gagawin ko kung nakalimutan kong maghulog?",
+answer:"Makipag-ugnayan agad sa Administrator upang malaman ang tamang paraan ng pagbabayad at maiwasan ang hindi pagkakaunawaan."
+},
+
+{
+category:"contributions",
+question:"Paano kung hindi recorded ang aking hulog?",
+answer:"Magpakita ng proof of payment o resibo sa Administrator upang ma-verify at maitama ang iyong contribution record."
+},
+
+{
+category:"contributions",
+question:"Maaari ba akong humingi ng resibo?",
+answer:"Maaari kang humingi ng kopya ng iyong payment receipt sa Administrator kung available ang kaukulang record."
+},
+
+{
+category:"distribution",
+question:"Ano ang distribution sa Paluwagan?",
+answer:"Ito ang nakatakdang pagbibigay ng napagkasunduang halaga sa miyembrong nakatalaga sa partikular na schedule."
+},
+
+{
+category:"distribution",
+question:"Paano ko malalaman kung kailan ang aking schedule?",
+answer:"Tingnan ang line-up o schedule na ibinigay ng Administrator. Maaari ka ring magtanong para makumpirma ang iyong nakatakdang petsa."
+},
+
+{
+category:"distribution",
+question:"Ano ang gagawin ko kung hindi ko natanggap ang aking distribution?",
+answer:"Makipag-ugnayan agad sa Administrator at ipaalam ang iyong pangalan, schedule, at anumang detalye ng iyong distribution."
+},
+
+{
+category:"distribution",
+question:"Maaari bang magbago ang aking schedule?",
+answer:"Ang anumang pagbabago sa schedule ay kailangang ipaalam at kumpirmahin sa Administrator ayon sa patakaran ng grupo."
+},
+
+{
+category:"loans",
+question:"Paano ako makakahiram ng pera?",
+answer:"Magtanong sa Administrator tungkol sa loan application, available na halaga, interest, payment terms, at iba pang requirements."
+},
+
+{
+category:"loans",
+question:"Paano ko malalaman ang kabuuang babayaran ko sa loan?",
+answer:"Suriin ang loan details at payment receipt na ibinigay sa iyo. Dapat nakasaad dito ang loan amount, interest, at total payable."
+},
+
+{
+category:"loans",
+question:"Paano kung hindi ako makabayad sa takdang petsa?",
+answer:"Makipag-ugnayan agad sa Administrator upang maipaliwanag ang iyong sitwasyon at malaman ang susunod na hakbang."
+},
+
+{
+category:"loans",
+question:"Maaari ba akong humingi ng loan payment receipt?",
+answer:"Humingi ng resibo o payment confirmation sa Administrator pagkatapos maitala ang iyong bayad."
+},
+
+{
+category:"security",
+question:"Paano ko mapoprotektahan ang aking account?",
+answer:"Panatilihing pribado ang iyong password. Huwag itong ibahagi sa ibang tao at mag-log out kung gumagamit ka ng shared device."
+},
+
+{
+category:"security",
+question:"Ano ang gagawin ko kung hindi ako makapag-login?",
+answer:"Tiyaking tama ang iyong email at password. Kung hindi pa rin makapasok, makipag-ugnayan sa Administrator."
+},
+
+{
+category:"security",
+question:"Ano ang gagawin ko kung nakalimutan ko ang password ko?",
+answer:"Gamitin ang available na password recovery option kung mayroon. Maaari ka ring humingi ng tulong sa Administrator."
+},
+
+{
+category:"security",
+question:"Ligtas ba ang aking personal information?",
+answer:"Huwag ibahagi ang iyong login credentials sa iba. Ang iyong personal information at transaction details ay dapat pangasiwaan nang maayos ng Administrator."
+},
+
+{
+category:"security",
+question:"Sino ang dapat kong kontakin kung may problema?",
+answer:"Makipag-ugnayan sa Administrator para sa mga tanong, correction requests, payment concerns, at iba pang problema sa iyong membership."
+}
+
+];
+
+let currentFAQCategory = "all";
+
+function renderFAQ(){
+
+  const list = document.getElementById("faqList");
+  const search = document.getElementById("faqSearch");
+
+  if(!list) return;
+
+  const keyword = search ? search.value.toLowerCase().trim() : "";
+
+  const filtered = faqData.filter(item => {
+
+    const matchesCategory =
+      currentFAQCategory === "all" ||
+      item.category === currentFAQCategory;
+
+    const matchesSearch =
+      item.question.toLowerCase().includes(keyword) ||
+      item.answer.toLowerCase().includes(keyword);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  if(filtered.length === 0){
+
+    list.innerHTML = `
+      <div class="faq-contact">
+        <h3>No results found</h3>
+        <p>Walang FAQ na tumutugma sa iyong hinahanap.</p>
+      </div>`;
+
+    return;
+  }
+
+  list.innerHTML = filtered.map(item=>`
+
+    <div class="faq-item">
+      <button class="faq-question" type="button">
+        <span>${item.question}</span>
+        <span>+</span>
+      </button>
+
+      <div class="faq-answer">
+        ${item.answer}
+      </div>
+    </div>
+
+  `).join("");
+
+}
+
+list.innerHTML = filtered.map((item,index)=>`
+
+<div class="faq-item">
+
+<button class="faq-question" type="button">
+<span>${item.question}</span>
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+${item.answer}
+</div>
+
+</div>
+
+`).join("");
+
+
+window.filterFAQ = function(category,button){
+
+currentFAQCategory = category;
+
+document.querySelectorAll(".faq-category").forEach(btn=>{
+btn.classList.remove("active");
+});
+
+if(button) button.classList.add("active");
+
+renderFAQ();
+
+};
+
+document.getElementById("faqSearch")?.addEventListener("input",renderFAQ);
+
+document.getElementById("faqList")?.addEventListener("click",function(e){
+
+const question = e.target.closest(".faq-question");
+
+if(!question) return;
+
+const item = question.closest(".faq-item");
+
+item.classList.toggle("open");
+
+const symbol = question.querySelector("span:last-child");
+
+symbol.textContent = item.classList.contains("open") ? "−" : "+";
+
+});
+
+renderFAQ();
 /* ===================================
    SYSTEM SETTINGS
 =================================== */
