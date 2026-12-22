@@ -1,0 +1,1705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paluwagan Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial;background:#edf2fc;color:#172b50}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:root{--blue:#0756bd;--navy:#092c5d;--line:#dce5f2}
+.hidden{display:none!important}
+
+/* LOGIN */
+#loginScreen{
+position:fixed;inset:0;z-index:1000;
+display:grid;place-items:center;padding:20px;
+background:linear-gradient(135deg,#061d49,#0757bd,#5797f5);
+}
+.login-card{
+background:#fff;width:min(390px,100%);
+padding:30px;border-radius:22px;
+box-shadow:0 20px 70px #001b4770;
+}
+.login-logo{
+width:85px;height:85px;margin:0 auto 15px;
+border-radius:24px;background:linear-gradient(135deg,#0756bd,#55a3ff);
+display:grid;place-items:center;font-size:45px;
+box-shadow:0 8px 25px #1764c655;
+}
+.login-card h2{text-align:center;color:#103c7b;font-size:23px}
+.login-card p{text-align:center;color:#8290a7;font-size:12px;margin:8px 0 23px}
+.login-card label{display:block;font-size:12px;font-weight:700;margin:13px 0}
+.login-card input{
+width:100%;padding:13px;margin-top:7px;
+border:1px solid #dbe3f0;border-radius:9px;
+}
+.primary{background:#1260d5;color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:700}
+.primary:hover{background:#0849aa}
+.full{width:100%}
+
+/* LAYOUT */
+#app{display:flex;min-height:100vh}
+.sidebar{
+width:175px;position:fixed;inset:0 auto 0 0;
+background:linear-gradient(180deg,#0b3674,#092750);
+color:white;z-index:10;display:flex;flex-direction:column;
+}
+.brand{
+height:84px;background:#08499e;display:flex;
+align-items:center;gap:8px;padding:10px;
+}
+.brand-icon{font-size:35px}
+.brand strong{font-size:19px}
+.brand small{display:block;font-size:10px}
+.nav{padding:8px}
+.nav button{
+width:100%;border:0;background:none;color:white;
+text-align:left;padding:13px 10px;border-radius:8px;
+font-size:12px;margin-bottom:3px;
+}
+.nav button:hover,.nav button.active{background:#1769dc}
+.nav button span{display:inline-block;width:27px;font-size:17px}
+.side-bottom{margin-top:auto;padding:15px;font-size:10px}
+
+.main{margin-left:175px;width:calc(100% - 175px);min-width:0}
+.topbar{
+height:84px;background:#08499e;color:white;
+display:flex;align-items:center;padding:12px 18px;gap:15px;
+}
+.topbrand{font-size:18px;font-weight:800}
+.topbrand small{display:block;font-size:10px}
+.top-divider{height:38px;border-left:1px solid #ffffff60}
+.topbar select{
+background:#ffffff15;color:white;border:1px solid #ffffff55;
+border-radius:7px;padding:9px;font-size:12px;
+}
+.topbar select option{color:#17233c}
+.clock{font-size:12px;font-weight:700}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:9px}
+.avatar{
+width:40px;height:40px;border-radius:50%;
+object-fit:cover;background:#eee;border:2px solid white;
+}
+.admin-name{font-size:11px;font-weight:700}
+.admin-name small{display:block;font-size:9px;margin-top:3px}
+.logout-btn{
+border:1px solid #ffffff60;background:#ffffff12;
+color:white;padding:8px;border-radius:7px;font-size:11px;
+}
+
+.content{padding:16px;max-width:1700px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+
+/* DASHBOARD */
+.stats{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px;margin-bottom:13px;
+}
+.stat,.panel{
+background:white;border:1px solid var(--line);
+border-radius:12px;padding:14px;min-width:0;
+}
+.stat{display:flex;align-items:center;gap:12px;min-height:92px}
+.stat-icon{
+width:55px;height:55px;min-width:55px;
+border-radius:17px;display:grid;place-items:center;
+font-size:26px;color:white;
+box-shadow:0 5px 13px #00000018;
+}
+.blue{background:linear-gradient(135deg,#1260df,#63a3ff)}
+.green{background:linear-gradient(135deg,#0a9b65,#58d6a0)}
+.orange{background:linear-gradient(135deg,#ed8b00,#ffc45a)}
+.purple{background:linear-gradient(135deg,#852bc2,#c17afa)}
+.teal{background:linear-gradient(135deg,#008ba9,#54c8df)}
+.stat-label{font-size:11px;font-weight:700;margin-bottom:6px}
+.stat-value{font-size:22px;font-weight:800;overflow-wrap:anywhere}
+
+.hero{
+background:linear-gradient(110deg,#fff,#e7efff);
+border:1px solid var(--line);border-radius:12px;
+padding:13px 17px;display:flex;align-items:center;
+gap:15px;margin-bottom:13px;
+}
+.hero-icon{font-size:60px}
+.hero h1{font-size:27px;color:#102c73;font-style:italic}
+.hero p{font-size:13px;color:#142d70;font-weight:700;font-style:italic;margin-top:6px}
+.cutoff{
+margin-left:auto;
+background:linear-gradient(135deg,#07469c,#1678e8);
+color:white;padding:14px;border-radius:10px;min-width:170px;
+}
+.cutoff small{display:block;font-size:11px;margin-bottom:5px}
+.cutoff strong{font-size:16px}
+
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px}
+.bottom-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin-bottom:13px}
+.bottom-report{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.panel-head h3{font-size:13px;color:#123b7d}
+.panel-head h2{font-size:19px;color:#123b7d}
+.view{border:0;background:none;color:#1761c4;font-weight:700;font-size:11px}
+.table-wrap{overflow-x:auto;width:100%}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}
+th{background:#edf2fa;text-align:left;padding:10px 8px}
+td{padding:10px 8px;border-bottom:1px solid #edf0f5}
+.empty{text-align:center;color:#8995a9;padding:25px}
+.status{display:inline-block;background:#d9f8e9;color:#11834f;padding:5px 9px;border-radius:20px;font-size:10px}
+.waiting{background:#fff0c7;color:#936300}
+
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quick{
+height:70px;border:0;border-radius:10px;color:white;font-size:22px;
+box-shadow:0 4px 10px #00000015;
+}
+.quick small{display:block;font-size:10px;margin-top:4px}
+.qblue{background:linear-gradient(135deg,#0757cf,#3388fa)}
+.qgreen{background:linear-gradient(135deg,#07945c,#31c78a)}
+.qteal{background:linear-gradient(135deg,#00889e,#28bdc7)}
+.qpurple{background:linear-gradient(135deg,#6925a7,#a15bdf)}
+.qorange{background:linear-gradient(135deg,#e66d00,#ffa52b)}
+.qnavy{background:linear-gradient(135deg,#153e83,#3265b5)}
+
+.profit{background:linear-gradient(135deg,#fff,#fff0f0);text-align:center}
+.locked{background:#ed5656;color:white;padding:5px 11px;border-radius:20px;font-size:10px}
+.profit-value{font-size:32px;font-weight:800;margin:20px 0 6px}
+.secondary{background:#edf2fa;color:#16417b;border:1px solid var(--line);padding:10px 14px;border-radius:7px;font-weight:700}
+.danger{background:#d94141;color:white;border:0;padding:10px 14px;border-radius:7px;font-weight:700}
+
+.setting-row{display:flex;justify-content:space-between;font-size:11px;padding:9px 0;border-bottom:1px solid #edf0f5;gap:8px}
+.setting-row strong{text-align:right}
+
+.report-items{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.report-item{padding:12px 5px;border-right:1px solid var(--line)}
+.report-item:last-child{border:0}
+.report-item small{font-size:10px;font-weight:700}
+.report-item b{display:block;font-size:20px;margin-top:8px}
+.export-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.export-btn{height:70px;border:0;border-radius:9px;color:white;font-size:10px;font-weight:700}
+.export-btn span{display:block;font-size:22px;margin-bottom:5px}
+
+.section-title{font-size:20px;color:#123b7d;margin-bottom:15px}
+.settings-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:block;font-size:12px;font-weight:700;color:#34435e}
+.field input,.field select{
+width:100%;display:block;padding:12px;margin-top:7px;
+border:1px solid #d7e0ed;border-radius:7px;background:white;
+}
+.wide{grid-column:1/-1}
+.footer{
+padding:13px 18px;background:white;border-top:1px solid var(--line);
+display:flex;justify-content:space-between;font-size:10px;color:#687b94;
+}
+
+/* MODALS */
+dialog{
+border:0;border-radius:13px;padding:22px;
+width:min(500px,94%);margin:auto;
+box-shadow:0 15px 60px #0005;
+}
+dialog::backdrop{background:#071b3988}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.modal-head h2{font-size:18px;color:#123b7d}
+.close{border:0;background:#eee;border-radius:50%;width:29px;height:29px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+.profile-area{display:flex;align-items:center;gap:15px;margin-bottom:15px}
+.profile-large{width:85px;height:85px;object-fit:cover;border-radius:50%;background:#eee;border:2px solid var(--line)}
+.toast{
+position:fixed;bottom:20px;right:20px;
+background:#103c7c;color:white;padding:13px 17px;
+border-radius:8px;display:none;z-index:200;font-size:12px;
+max-width:90%;
+}
+@media(max-width:1100px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.bottom-grid{grid-template-columns:1fr 1fr}
+.bottom-report{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.sidebar{width:100%;height:auto;position:relative}
+.brand{height:57px}
+.nav{display:flex;overflow-x:auto;padding:5px}
+.nav button{width:auto;flex-shrink:0;padding:10px;font-size:11px}
+.nav button span{display:none}
+.side-bottom{display:none}
+#app{display:block}
+.main{width:100%;margin:0}
+.topbar{height:60px;padding:8px}
+.top-divider,.clock{display:none}
+.topbrand{font-size:13px}
+.top-right{gap:6px}
+.admin-name{font-size:9px}
+.avatar{width:33px;height:33px}
+.logout-btn{font-size:9px;padding:7px}
+.content{padding:9px}
+.stats{gap:7px}
+.stat{padding:9px;gap:7px;min-height:72px}
+.stat-icon{width:40px;height:40px;min-width:40px;font-size:19px}
+.stat-label{font-size:9px}
+.stat-value{font-size:15px}
+.hero{flex-wrap:wrap;padding:10px;gap:8px}
+.hero-icon{font-size:38px}
+.hero h1{font-size:17px}
+.hero p{font-size:10px}
+.cutoff{width:100%;margin:0;padding:10px}
+.grid-two,.bottom-grid,.bottom-report{grid-template-columns:1fr}
+.report-items{grid-template-columns:repeat(2,1fr)}
+.report-item:nth-child(2){border-right:0}
+.report-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.settings-form,.modal-grid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+.footer{gap:8px;flex-wrap:wrap}
+}
+@media print{
+.sidebar,.topbar,.footer,.no-print{display:none!important}
+.main{margin:0;width:100%}
+.content{padding:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+<div id="loginScreen">
+<div class="login-card">
+<div class="login-logo">🤝</div>
+<h2>Paluwagan Management</h2>
+<p>Administrator Login</p>
+<form id="loginForm">
+<label>Email Address
+<input id="loginEmail" type="email" required autocomplete="username">
+</label>
+<label>Password
+<input id="loginPassword" type="password" required autocomplete="current-password">
+</label>
+<button class="primary full" id="loginBtn">LOGIN</button>
+</form>
+<p style="margin-top:17px;margin-bottom:0">Secure Administrator Access</p>
+</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-icon">🤝</div>
+<div><strong>Paluwagan</strong><small>Management System</small></div>
+</div>
+
+<nav class="nav">
+<button class="active" data-page="dashboard" onclick="navigate('dashboard',this)"><span>⌂</span>Dashboard</button>
+<button data-page="members" onclick="navigate('members',this)"><span>👥</span>Members</button>
+<button data-page="contributions" onclick="navigate('contributions',this)"><span>💳</span>Contributions</button>
+<button data-page="loans" onclick="navigate('loans',this)"><span>💰</span>Loans</button>
+<button data-page="lineup" onclick="navigate('lineup',this)"><span>☷</span>Line-Up</button>
+<button data-page="reports" onclick="navigate('reports',this)"><span>▧</span>Reports</button>
+<button data-page="settings" onclick="navigate('settings',this)"><span>⚙</span>Settings</button>
+<button onclick="openAdminTools()"><span>🛡</span>Admin Tools</button>
+</nav>
+<div class="side-bottom">🟢 Firebase Connected</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div class="topbrand">Paluwagan<small>Management System</small></div>
+<div class="top-divider"></div>
+
+<select id="languageSelect" onchange="changeLanguage(this.value)">
+  <optgroup label="🌐 International Languages">
+    <option value="fil">🇵🇭 Filipino</option>
+    <option value="en">🇺🇸 English</option>
+    <option value="es">🇪🇸 Spanish</option>
+    <option value="fr">🇫🇷 French</option>
+    <option value="de">🇩🇪 German</option>
+    <option value="it">🇮🇹 Italian</option>
+    <option value="pt">🇵🇹 Portuguese</option>
+    <option value="nl">🇳🇱 Dutch</option>
+    <option value="ru">🇷🇺 Russian</option>
+    <option value="zh">🇨🇳 Chinese</option>
+    <option value="ja">🇯🇵 Japanese</option>
+    <option value="ko">🇰🇷 Korean</option>
+    <option value="ar">🇸🇦 Arabic</option>
+    <option value="hi">🇮🇳 Hindi</option>
+    <option value="id">🇮🇩 Indonesian</option>
+    <option value="ms">🇲🇾 Malay</option>
+    <option value="th">🇹🇭 Thai</option>
+    <option value="vi">🇻🇳 Vietnamese</option>
+    <option value="tr">🇹🇷 Turkish</option>
+    <option value="pl">🇵🇱 Polish</option>
+    <option value="uk">🇺🇦 Ukrainian</option>
+  </optgroup>
+
+  <optgroup label="🇵🇭 Other Languages – Philippine Local Languages">
+    <option value="fil">Tagalog</option>
+    <option value="ceb">Cebuano / Bisaya</option>
+    <option value="war">Waray-Waray</option>
+    <option value="ilo">Ilocano</option>
+    <option value="hil">Hiligaynon / Ilonggo</option>
+    <option value="bik">Bikol</option>
+    <option value="pam">Kapampangan</option>
+    <option value="pag">Pangasinan</option>
+    <option value="mrw">Maranao</option>
+    <option value="mdh">Maguindanaon</option>
+    <option value="tsg">Tausug</option>
+    <option value="cbk">Chavacano</option>
+    <option value="krj">Kinaray-a</option>
+    <option value="akl">Aklanon</option>
+    <option value="ivv">Ivatan</option>
+    <option value="sul">Surigaonon</option>
+    <option value="ibg">Ibanag</option>
+    <option value="sbl">Sambal</option>
+    <option value="msb">Masbateño</option>
+    <option value="tl">Other Philippine Languages</option>
+  </optgroup>
+</select>
+
+<div class="clock" id="clock"></div>
+
+<div class="top-right">
+<img id="headerPhoto" class="avatar hidden" alt="Admin">
+<div id="headerPlaceholder" class="avatar" style="display:grid;place-items:center">👤</div>
+<div class="admin-name">
+<span id="headerName">Administrator</span>
+<small id="headerEmail">Admin Account</small>
+</div>
+<button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+
+<div class="stats">
+<div class="stat">
+<div class="stat-icon blue">👥</div>
+<div><div class="stat-label" data-i18n="members">Members</div><div class="stat-value" id="memberCount">0</div></div>
+</div>
+
+<div class="stat">
+<div class="stat-icon green">💳</div>
+<div><div class="stat-label" data-i18n="contributions">Total Contributions</div><div class="stat-value" id="totalContributions">₱0.00</div></div>
+</div>
+
+<div class="stat">
+<div class="stat-icon orange">💰</div>
+<div><div class="stat-label" data-i18n="loanBalance">Active Loan Balance</div><div class="stat-value" id="loanBalance">₱0.00</div></div>
+</div>
+
+<div class="stat">
+<div class="stat-icon purple">☷</div>
+<div><div class="stat-label" data-i18n="lineup">Line-Up</div><div class="stat-value" id="lineupCount">0</div></div>
+</div>
+</div>
+
+<div class="hero">
+<div class="hero-icon">🤝</div>
+<div>
+<h1 id="heroName">Your Paluwagan Group</h1>
+<p id="heroSubtitle">Together We Grow, Together We Share</p>
+</div>
+<div class="cutoff">
+<small>Next Cutoff</small>
+<strong id="nextCutoff">Not Set</strong>
+</div>
+</div>
+
+<div class="grid-two">
+
+<div class="panel">
+<div class="panel-head">
+<h3>👥 Members Directory</h3>
+<button class="view" onclick="navigate('members')">View All →</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ID</th><th>Name</th><th>Contact</th><th>Heads</th><th>Status</th></tr></thead>
+<tbody id="dashMembers"></tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>💳 Recent Contributions</h3>
+<button class="view" onclick="navigate('contributions')">View All →</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Reference</th><th>Remarks</th></tr></thead>
+<tbody id="dashContributions"></tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>💰 Loans</h3>
+<button class="view" onclick="navigate('loans')">View All →</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ID</th><th>Member</th><th>Principal</th><th>Rate</th><th>Term</th><th>Total</th></tr></thead>
+<tbody id="dashLoans"></tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>🟣 Loan Line-Up</h3>
+<button class="view" onclick="navigate('lineup')">View All →</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>#</th><th>Member</th><th>Amount</th><th>Term</th><th>Release Date</th><th>Status</th></tr></thead>
+<tbody id="dashLineup"></tbody>
+</table>
+</div>
+</div>
+
+</div>
+
+<div class="bottom-grid">
+
+<div class="panel">
+<div class="panel-head"><h3>⚡ Quick Actions</h3></div>
+<div class="quick-grid">
+<button class="quick qblue" onclick="openForm('loan')">▦<small>Calculate Loan</small></button>
+<button class="quick qgreen" onclick="openForm('member')">＋<small>Add Member</small></button>
+<button class="quick qteal" onclick="openForm('contribution')">💳<small>Record Contribution</small></button>
+<button class="quick qpurple" onclick="openForm('payment')">▤<small>Record Payment</small></button>
+<button class="quick qorange" onclick="openForm('lineup')">👥<small>Create Line-Up</small></button>
+<button class="quick qnavy" onclick="navigate('settings')">⚙<small>Settings</small></button>
+</div>
+</div>
+
+<div class="panel profit">
+<div class="panel-head">
+<h3>🔒 Profit Share</h3>
+<span class="locked" id="profitLockLabel">Locked</span>
+</div>
+<div class="profit-value" id="profitValue">••••••</div>
+<p id="profitMessage" style="font-size:11px;margin-bottom:14px">Locked for Security</p>
+<button class="primary" id="profitUnlockBtn" onclick="unlockProfit()">🔒 Admin Unlock</button>
+<div id="profitControls" class="hidden" style="margin-top:12px">
+<input id="profitInput" type="number" min="0" step=".01" placeholder="Enter profit share" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:7px;margin-bottom:8px">
+<button class="primary" onclick="saveProfit()">Save Amount</button>
+<button class="danger" onclick="resetProfit()">Admin Reset</button>
+<button class="secondary" onclick="lockProfit()">Lock</button>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>⚙ System Settings</h3></div>
+<div class="setting-row">Paluwagan Name:<strong id="settingName">Not Set</strong></div>
+<div class="setting-row">Monthly Contribution:<strong id="settingMonthly">₱0.00</strong></div>
+<div class="setting-row">Cutoff Day:<strong id="settingCutoff">—</strong></div>
+<div class="setting-row">Interest Rate:<strong id="settingRate">0%</strong></div>
+<div class="setting-row">Term:<strong id="settingTerm">—</strong></div>
+</div>
+</div>
+
+<div class="bottom-report">
+<div class="panel">
+<div class="panel-head"><h3>📊 Reports Summary</h3></div>
+<div class="report-items">
+<div class="report-item"><small>Total Members</small><b id="rMembers">0</b></div>
+<div class="report-item"><small>Total Contributions</small><b id="rContributions">₱0</b></div>
+<div class="report-item"><small>Active Loans</small><b id="rLoans">₱0</b></div>
+<div class="report-item"><small>Line-Up</small><b id="rLineup">0</b></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>🖨 Print & Export</h3></div>
+<div class="export-buttons">
+<button class="export-btn qblue" onclick="printReceipt()"><span>▣</span>Print Receipt</button>
+<button class="export-btn qgreen" onclick="exportCSV()"><span>↓</span>Export Report</button>
+<button class="export-btn qpurple" onclick="backupData()"><span>▤</span>Backup Data</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MEMBERS -->
+<section id="members" class="page">
+<div class="panel">
+<div class="panel-head">
+<h2>Members</h2>
+<button class="primary" onclick="openForm('member')">＋ Add Member</button>
+</div>
+<div class="table-wrap">
+<table><thead><tr><th>ID</th><th>Name</th><th>Contact</th><th>Heads</th><th>Status</th></tr></thead>
+<tbody id="membersTable"></tbody></table>
+</div>
+</div>
+</section>
+
+<!-- CONTRIBUTIONS -->
+<section id="contributions" class="page">
+<div class="panel">
+<div class="panel-head">
+<h2>Contributions</h2>
+<button class="primary" onclick="openForm('contribution')">＋ Record Contribution</button>
+</div>
+<div class="table-wrap">
+<table><thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Reference</th><th>Remarks</th></tr></thead>
+<tbody id="contributionsTable"></tbody></table>
+</div>
+</div>
+</section>
+
+<!-- LOANS -->
+<section id="loans" class="page">
+<div class="panel">
+<div class="panel-head">
+<h2>Loans</h2>
+<button class="primary" onclick="openForm('loan')">＋ Add Loan</button>
+</div>
+<div class="table-wrap">
+<table><thead><tr><th>ID</th><th>Member</th><th>Principal</th><th>Rate</th><th>Term</th><th>Total</th><th>Status</th></tr></thead>
+<tbody id="loansTable"></tbody></table>
+</div>
+</div>
+</section>
+
+<!-- LINEUP -->
+<section id="lineup" class="page">
+<div class="panel">
+<div class="panel-head">
+<h2>Line-Up</h2>
+<button class="primary" onclick="openForm('lineup')">＋ Create Line-Up</button>
+</div>
+<div class="table-wrap">
+<table><thead><tr><th>#</th><th>Member</th><th>Amount</th><th>Term</th><th>Release Date</th><th>Status</th></tr></thead>
+<tbody id="lineupTable"></tbody></table>
+</div>
+</div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="page">
+<div class="panel">
+<h2 class="section-title">Reports Summary</h2>
+<div class="report-items">
+<div class="report-item">Members<b id="reportMembers">0</b></div>
+<div class="report-item">Contributions<b id="reportContributions">₱0</b></div>
+<div class="report-item">Loans<b id="reportLoans">₱0</b></div>
+<div class="report-item">Line-Up<b id="reportLineup">0</b></div>
+</div>
+<br>
+<button class="primary" onclick="exportCSV()">Export CSV</button>
+<button class="secondary" onclick="printReport()">Print Report</button>
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+<div class="panel">
+<h2 class="section-title">System Settings</h2>
+<form id="settingsForm" class="settings-form">
+<label class="field wide">Paluwagan Heading
+<input name="groupName" placeholder="Enter Paluwagan Name" required>
+</label>
+<label class="field wide">Subtitle / Tagline
+<input name="subtitle" placeholder="Enter subtitle">
+</label>
+<label class="field">Monthly Contribution (₱)
+<input name="monthly" type="number" min="0" step=".01">
+</label>
+<label class="field">Cutoff Day
+<select name="cutoff">
+<option value="">Select Day</option>
+<option>5</option><option>10</option><option>15</option>
+<option>20</option><option>25</option><option>30</option><option>31</option>
+</select>
+</label>
+<label class="field">Interest Rate (%)
+<input name="rate" type="number" min="0" step=".01">
+</label>
+<label class="field">Term (Months)
+<input name="term" type="number" min="1">
+</label>
+<label class="field">Penalty Rate (%)
+<input name="penalty" type="number" min="0" step=".01">
+</label>
+<div class="wide"><button class="primary">Save Settings</button></div>
+</form>
+</div>
+</section>
+
+</div>
+
+<footer class="footer">
+<span>🟢 <span id="connection">Connecting...</span></span>
+<span>Paluwagan Management System v2.0</span>
+</footer>
+</main>
+</div>
+
+<!-- ADMIN TOOLS -->
+<dialog id="adminModal">
+<div class="modal-head">
+<h2>Administrator Tools</h2>
+<button class="close" onclick="adminModal.close()">✕</button>
+</div>
+
+<div class="profile-area">
+<img id="profilePreview" class="profile-large" alt="Profile">
+<div>
+<strong id="profileDisplayName">Administrator</strong>
+<p id="profileDisplayEmail" style="font-size:11px;color:#718096;margin:5px 0"></p>
+<label class="secondary" style="display:inline-block;cursor:pointer">
+Browse Photo
+<input type="file" id="photoFile" accept="image/*" hidden>
+</label>
+</div>
+</div>
+
+<form id="profileForm">
+<label class="field">Administrator Display Name
+<input id="profileName" required>
+</label>
+<button class="primary full">Save Profile</button>
+</form>
+
+<hr style="margin:17px 0;border:0;border-top:1px solid #ddd">
+
+<h3 style="font-size:14px;margin-bottom:12px">Change Password</h3>
+<form id="passwordForm">
+<label class="field">Current Password
+<input id="oldPassword" type="password" required>
+</label>
+<label class="field">New Password
+<input id="newPassword" type="password" minlength="6" required>
+</label>
+<button class="primary full">Update Password</button>
+</form>
+</dialog>
+
+<!-- RECORD MODAL -->
+<dialog id="recordModal">
+<div class="modal-head">
+<h2 id="modalTitle">Add Record</h2>
+<button class="close" onclick="recordModal.close()">✕</button>
+</div>
+<form id="recordForm">
+<div id="modalFields" class="modal-grid"></div>
+<div class="modal-actions">
+<button type="button" class="secondary" onclick="recordModal.close()">Cancel</button>
+<button class="primary">Save Record</button>
+</div>
+</form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,onAuthStateChanged,signInWithEmailAndPassword,
+signOut,EmailAuthProvider,reauthenticateWithCredential,
+updatePassword,updateProfile,browserSessionPersistence,
+setPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+getFirestore,collection,addDoc,getDocs,doc,
+setDoc,updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+getStorage,ref,uploadBytes,getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+/* ===================================
+   FIREBASE CONFIGURATION
+=================================== */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAVxUZWlTW_OoD1ou1K668Kgx3mVYxxfJ4",
+  authDomain: "paluwagan-system.firebaseapp.com",
+  projectId: "paluwagan-system",
+  storageBucket: "paluwagan-system.firebasestorage.app",
+  messagingSenderId: "1029473635537",
+  appId: "1:1029473635537:web:fbd23bdb9f97507f3009f0"
+};
+
+/* ===================================
+   YOUR ADMINISTRATOR UID
+=================================== */
+
+const ADMIN_UID="gM7JbdIMYuaUSfIyCPtos3pIZdx1";
+
+const firebaseApp=initializeApp(firebaseConfig);
+const auth=getAuth(firebaseApp);
+await setPersistence(auth,browserSessionPersistence);
+const db=getFirestore(firebaseApp);
+const storage=getStorage(firebaseApp);
+  
+let currentUser=null;
+let profitUnlocked=false;
+let currentForm="";
+let settings={};
+
+let records={
+members:[],
+contributions:[],
+loans:[],
+lineup:[],
+payments:[]
+};
+
+const $=id=>document.getElementById(id);
+
+const peso=n=>new Intl.NumberFormat("en-PH",{
+style:"currency",currency:"PHP"
+}).format(Number(n)||0);
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function notify(msg){
+$("toast").textContent=msg;
+$("toast").style.display="block";
+setTimeout(()=>$("toast").style.display="none",3500);
+}
+
+function empty(n,msg){
+return `<tr><td colspan="${n}" class="empty">${msg}</td></tr>`;
+}
+
+function isAdmin(user){
+return !!user && ADMIN_UID!=="PASTE_YOUR_FIREBASE_ADMIN_UID_HERE"
+&& user.uid===ADMIN_UID;
+}
+
+/* ===================================
+   LANGUAGE
+=================================== */
+
+const translations = {
+  en: {
+    dashboard:"Dashboard",
+    members:"Members",
+    contributions:"Contributions",
+    loans:"Loans",
+    lineup:"Line-Up",
+    reports:"Reports",
+    settings:"Settings",
+    adminTools:"Admin Tools",
+    loanBalance:"Active Loan Balance"
+  },
+  fil: {
+    dashboard:"Pangunahing Pahina",
+    members:"Mga Miyembro",
+    contributions:"Mga Kontribusyon",
+    loans:"Mga Pautang",
+    lineup:"Listahan ng Pila",
+    reports:"Mga Ulat",
+    settings:"Mga Setting",
+    adminTools:"Mga Kagamitan ng Admin",
+    loanBalance:"Natitirang Pautang"
+  },
+  ceb: {
+    dashboard:"Dashboard",
+    members:"Mga Miyembro",
+    contributions:"Mga Kontribusyon",
+    loans:"Mga Pahulam",
+    lineup:"Lista sa Pila",
+    reports:"Mga Report",
+    settings:"Mga Setting",
+    adminTools:"Mga Himan sa Admin",
+    loanBalance:"Nahibiling Utang"
+  },
+  war: {
+    dashboard:"Panguna nga Pahina",
+    members:"Mga Miyembro",
+    contributions:"Mga Kontribusyon",
+    loans:"Mga Utang",
+    lineup:"Lista han Pila",
+    reports:"Mga Report",
+    settings:"Mga Setting",
+    adminTools:"Mga Kagamitan han Admin",
+    loanBalance:"Nahibilin nga Utang"
+  },
+  es: {
+    dashboard:"Panel",
+    members:"Miembros",
+    contributions:"Contribuciones",
+    loans:"Préstamos",
+    lineup:"Lista",
+    reports:"Informes",
+    settings:"Configuración",
+    adminTools:"Herramientas de administración",
+    loanBalance:"Saldo del préstamo"
+  },
+  fr: {
+    dashboard:"Tableau de bord",
+    members:"Membres",
+    contributions:"Contributions",
+    loans:"Prêts",
+    lineup:"Liste",
+    reports:"Rapports",
+    settings:"Paramètres",
+    adminTools:"Outils administrateur",
+    loanBalance:"Solde du prêt"
+  }
+};
+
+window.changeLanguage=value=>{
+localStorage.setItem("paluwaganLanguage",value);
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+const key=el.dataset.i18n;
+el.textContent=translations[value]?.[key]||translations.en[key]||key;
+});
+document.documentElement.lang=value;
+};
+
+$("languageSelect").value=localStorage.getItem("paluwaganLanguage")||"fil";
+changeLanguage($("languageSelect").value);
+
+/* ===================================
+   CLOCK
+=================================== */
+
+function updateClock(){
+$("clock").textContent=new Date().toLocaleString("en-PH",{
+dateStyle:"medium",timeStyle:"medium"
+});
+}
+updateClock();
+setInterval(updateClock,1000);
+
+/* ===================================
+   LOGIN AND AUTHENTICATION
+=================================== */
+
+$("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    if (ADMIN_UID === "PASTE_YOUR_FIREBASE_ADMIN_UID_HERE") {
+        notify("Please configure your Administrator UID first.");
+        return;
+    }
+
+    $("loginBtn").disabled = true;
+
+    try {
+        await setPersistence(auth, browserSessionPersistence);
+
+        const result = await signInWithEmailAndPassword(
+            auth,
+            $("loginEmail").value.trim(),
+            $("loginPassword").value
+        );
+
+        if (!isAdmin(result.user)) {
+            await signOut(auth);
+            notify("Unauthorized account. Administrator only.");
+            return;
+        }
+
+        $("loginPassword").value = "";
+        notify("Welcome, Administrator!");
+
+    } catch (err) {
+        notify(authError(err));
+    } finally {
+        $("loginBtn").disabled = false;
+    }
+});
+
+function authError(err){
+const codes={
+"auth/invalid-credential":"Incorrect email or password.",
+"auth/user-not-found":"Administrator account not found.",
+"auth/wrong-password":"Incorrect password.",
+"auth/too-many-requests":"Too many attempts. Try again later.",
+"auth/network-request-failed":"Check your internet connection."
+};
+return codes[err.code]||err.message;
+}
+
+onAuthStateChanged(auth, async user => {
+    if (user && !isAdmin(user)) {
+        await signOut(auth);
+        return;
+    }
+
+    currentUser = user;
+
+    $("loginScreen").classList.toggle("hidden", !!user);
+    $("app").classList.toggle("hidden", !user);
+
+    if (user) {
+        $("headerName").textContent = user.displayName || "Administrator";
+        $("headerEmail").textContent = user.email || "";
+        $("profileDisplayName").textContent = user.displayName || "Administrator";
+        $("profileDisplayEmail").textContent = user.email || "";
+        $("profileName").value = user.displayName || "Administrator";
+
+        setPhoto(user.photoURL);
+        await loadData();
+    } else {
+        profitUnlocked = false;
+        currentUser = null;
+    }
+});
+
+window.logout=async()=>{
+if(confirm("Are you sure you want to log out?")){
+profitUnlocked=false;
+await signOut(auth);
+notify("Successfully logged out.");
+}
+};
+
+/* ===================================
+   PROFILE AND ADMIN TOOLS
+=================================== */
+
+function setPhoto(url){
+$("headerPhoto").classList.toggle("hidden",!url);
+$("headerPlaceholder").classList.toggle("hidden",!!url);
+
+if(url){
+$("headerPhoto").src=url;
+$("profilePreview").src=url;
+}else{
+$("profilePreview").src="https://placehold.co/100x100?text=Admin";
+}
+}
+
+window.openAdminTools=()=>{
+if(!currentUser)return;
+$("adminModal").showModal();
+};
+
+$("profileForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+try{
+const name=$("profileName").value.trim();
+
+await updateProfile(currentUser,{displayName:name});
+
+await setDoc(doc(db,"settings","adminProfile"),{
+displayName:name
+},{merge:true});
+
+$("headerName").textContent=name;
+$("profileDisplayName").textContent=name;
+
+notify("Administrator profile updated!");
+}catch(err){
+notify(err.message);
+}
+});
+
+document.addEventListener("change", async e => {
+    if (e.target.id !== "photoFile") return;
+
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        notify("Please select an image.");
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        notify("Maximum image size is 5MB.");
+        return;
+    }
+
+    try {
+        if (!currentUser) {
+            notify("Please login first.");
+            return;
+        }
+
+        notify("Uploading profile picture...");
+
+        const photoRef = ref(
+            storage,
+            "adminProfiles/" + currentUser.uid + "/" + Date.now() + ".jpg"
+        );
+
+        await uploadBytes(photoRef, file);
+
+        const url = await getDownloadURL(photoRef);
+
+        await setDoc(doc(db, "settings", "adminProfile"), {
+            photoURL: url
+        }, { merge: true });
+
+        await updateProfile(currentUser, {
+            photoURL: url
+        });
+
+        setPhoto(url);
+
+        notify("Profile picture updated successfully!");
+
+    } catch (err) {
+        console.error("Profile upload error:", err);
+        notify("Upload failed: " + err.message);
+    }
+});
+
+$("passwordForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+try{
+const credential=EmailAuthProvider.credential(
+currentUser.email,$("oldPassword").value
+);
+
+await reauthenticateWithCredential(currentUser,credential);
+await updatePassword(currentUser,$("newPassword").value);
+
+e.target.reset();
+notify("Password successfully changed!");
+}catch(err){
+notify(authError(err));
+}
+});
+
+/* ===================================
+   FIRESTORE DATA
+=================================== */
+
+async function getCol(name){
+const snap=await getDocs(collection(db,name));
+return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+
+async function loadData(){
+try{
+const names=["members","contributions","loans","lineup","payments"];
+
+const values=await Promise.all(names.map(getCol));
+
+records=Object.fromEntries(
+names.map((n,i)=>[n,values[i]])
+);
+
+const snap=await getDocs(collection(db,"settings"));
+
+settings={};
+snap.forEach(d=>settings[d.id]=d.data());
+
+renderAll();
+$("connection").textContent="Connected to Firebase";
+
+}catch(err){
+console.error(err);
+$("connection").textContent="Firebase Error";
+notify("Database error: "+err.message);
+}
+}
+
+/* ===================================
+   DASHBOARD RENDER
+=================================== */
+
+function renderAll(){
+
+const total=records.contributions.reduce(
+(s,x)=>s+Number(x.amount||0),0
+);
+
+const balance=records.loans
+.filter(x=>x.status==="Active")
+.reduce((s,x)=>s+Math.max(
+0,Number(x.total||0)-Number(x.paid||0)
+),0);
+
+const s=settings.general||{};
+
+$("memberCount").textContent=records.members.length;
+$("totalContributions").textContent=peso(total);
+$("loanBalance").textContent=peso(balance);
+$("lineupCount").textContent=records.lineup.length;
+
+$("rMembers").textContent=records.members.length;
+$("rContributions").textContent=peso(total);
+$("rLoans").textContent=peso(balance);
+$("rLineup").textContent=records.lineup.length;
+
+$("reportMembers").textContent=records.members.length;
+$("reportContributions").textContent=peso(total);
+$("reportLoans").textContent=peso(balance);
+$("reportLineup").textContent=records.lineup.length;
+
+const profit=Number(settings.profit?.amount||0);
+
+$("profitValue").textContent=profitUnlocked?peso(profit):"••••••";
+$("profitLockLabel").textContent=profitUnlocked?"Unlocked":"Locked";
+$("profitMessage").textContent=profitUnlocked?"Profit Share is unlocked.":"Locked for Security";
+$("profitUnlockBtn").classList.toggle("hidden",profitUnlocked);
+$("profitControls").classList.toggle("hidden",!profitUnlocked);
+$("profitInput").value=profit;
+
+$("heroName").textContent=s.groupName||"Your Paluwagan Group";
+$("heroSubtitle").textContent=s.subtitle||"Together We Grow, Together We Share";
+
+$("settingName").textContent=s.groupName||"Not Set";
+$("settingMonthly").textContent=peso(s.monthly);
+$("settingCutoff").textContent=s.cutoff||"—";
+$("settingRate").textContent=(s.rate||0)+"%";
+$("settingTerm").textContent=s.term||"—";
+$("nextCutoff").textContent=s.cutoff?"Day "+s.cutoff+" of month":"Not Set";
+
+const f=$("settingsForm");
+f.groupName.value=s.groupName||"";
+f.subtitle.value=s.subtitle||"";
+f.monthly.value=s.monthly??"";
+f.cutoff.value=s.cutoff||"";
+f.rate.value=s.rate??"";
+f.term.value=s.term??"";
+f.penalty.value=s.penalty??"";
+
+const memberRows=records.members.map(m=>`
+<tr>
+<td>${esc(m.code)}</td><td>${esc(m.name)}</td>
+<td>${esc(m.contact)}</td><td>${esc(m.heads)}</td>
+<td><span class="status">${esc(m.status)}</span></td>
+</tr>`).join("");
+
+$("membersTable").innerHTML=memberRows||empty(5,"No members added yet.");
+$("dashMembers").innerHTML=records.members.slice(0,4).map(m=>`
+<tr><td>${esc(m.code)}</td><td>${esc(m.name)}</td>
+<td>${esc(m.contact)}</td><td>${esc(m.heads)}</td>
+<td><span class="status">${esc(m.status)}</span></td></tr>
+`).join("")||empty(5,"No members added yet.");
+
+const cs=[...records.contributions].sort(
+(a,b)=>(b.date||"").localeCompare(a.date||"")
+);
+
+const crows=cs.map(c=>`
+<tr><td>${esc(c.date)}</td><td>${esc(c.memberName)}</td>
+<td>${peso(c.amount)}</td><td>${esc(c.reference)}</td>
+<td>${esc(c.remarks)}</td></tr>
+`).join("");
+
+$("contributionsTable").innerHTML=crows||empty(5,"No contributions recorded yet.");
+
+$("dashContributions").innerHTML=cs.slice(0,4).map(c=>`
+<tr><td>${esc(c.date)}</td><td>${esc(c.memberName)}</td>
+<td>${peso(c.amount)}</td><td>${esc(c.reference)}</td>
+<td>${esc(c.remarks)}</td></tr>
+`).join("")||empty(5,"No contributions recorded yet.");
+
+const lrows=records.loans.map(l=>`
+<tr><td>${esc(l.code)}</td><td>${esc(l.memberName)}</td>
+<td>${peso(l.principal)}</td><td>${esc(l.rate)}%</td>
+<td>${esc(l.term)} mo</td><td>${peso(l.total)}</td>
+<td>${esc(l.status)}</td></tr>
+`).join("");
+
+$("loansTable").innerHTML=lrows||empty(7,"No loans recorded yet.");
+
+$("dashLoans").innerHTML=records.loans.slice(0,4).map(l=>`
+<tr><td>${esc(l.code)}</td><td>${esc(l.memberName)}</td>
+<td>${peso(l.principal)}</td><td>${esc(l.rate)}%</td>
+<td>${esc(l.term)} mo</td><td>${peso(l.total)}</td></tr>
+`).join("")||empty(6,"No loans recorded yet.");
+
+const q=records.lineup.map((l,i)=>`
+<tr><td>${i+1}</td><td>${esc(l.memberName)}</td>
+<td>${peso(l.amount)}</td><td>${esc(l.term)} mo</td>
+<td>${esc(l.releaseDate)}</td>
+<td><span class="status waiting">${esc(l.status)}</span></td></tr>
+`).join("");
+
+$("lineupTable").innerHTML=q||empty(6,"No line-up entries yet.");
+
+$("dashLineup").innerHTML=records.lineup.slice(0,4).map((l,i)=>`
+<tr><td>${i+1}</td><td>${esc(l.memberName)}</td>
+<td>${peso(l.amount)}</td><td>${esc(l.term)} mo</td>
+<td>${esc(l.releaseDate)}</td><td>${esc(l.status)}</td></tr>
+`).join("")||empty(6,"No line-up entries yet.");
+}
+
+/* ===================================
+   NAVIGATION
+=================================== */
+
+window.navigate=(page,button)=>{
+document.querySelectorAll(".page").forEach(
+p=>p.classList.remove("active")
+);
+
+$(page).classList.add("active");
+
+document.querySelectorAll(".nav button[data-page]").forEach(
+b=>b.classList.remove("active")
+);
+
+if(button)button.classList.add("active");
+else document.querySelector(`[data-page="${page}"]`)?.classList.add("active");
+
+window.scrollTo(0,0);
+};
+
+/* ===================================
+   SYSTEM SETTINGS
+=================================== */
+
+$("settingsForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const f=new FormData(e.target);
+
+const obj={
+groupName:f.get("groupName").trim(),
+subtitle:f.get("subtitle").trim(),
+monthly:Number(f.get("monthly")||0),
+cutoff:f.get("cutoff"),
+rate:Number(f.get("rate")||0),
+term:Number(f.get("term")||0),
+penalty:Number(f.get("penalty")||0)
+};
+
+try{
+await setDoc(doc(db,"settings","general"),obj);
+await loadData();
+notify("Settings saved successfully!");
+}catch(err){
+notify(err.message);
+}
+});
+
+/* ===================================
+   PROFIT SHARE
+=================================== */
+
+async function verifyAdminPassword(password){
+const credential=EmailAuthProvider.credential(
+currentUser.email,password
+);
+await reauthenticateWithCredential(currentUser,credential);
+}
+
+window.unlockProfit=async()=>{
+const password=prompt("Enter administrator password:");
+
+if(password===null)return;
+
+try{
+await verifyAdminPassword(password);
+profitUnlocked=true;
+renderAll();
+notify("Profit Share unlocked!");
+}catch(err){
+notify("Administrator verification failed.");
+}
+};
+
+window.lockProfit=()=>{
+profitUnlocked=false;
+renderAll();
+notify("Profit Share locked.");
+};
+
+window.saveProfit=async()=>{
+if(!profitUnlocked)return;
+
+const amount=Number($("profitInput").value);
+
+if(!Number.isFinite(amount)||amount<0){
+notify("Enter a valid amount.");
+return;
+}
+
+try{
+await setDoc(doc(db,"settings","profit"),{
+amount,
+updatedAt:new Date().toISOString(),
+updatedBy:currentUser.uid
+});
+
+await loadData();
+profitUnlocked=true;
+renderAll();
+notify("Profit Share saved!");
+}catch(err){
+notify(err.message);
+}
+};
+
+window.resetProfit=async()=>{
+if(!profitUnlocked)return;
+
+const password=prompt("Re-enter administrator password:");
+
+if(password===null)return;
+
+try{
+await verifyAdminPassword(password);
+
+if(!confirm("Reset Profit Share to ₱0.00?"))return;
+
+await setDoc(doc(db,"settings","profit"),{
+amount:0,
+updatedAt:new Date().toISOString(),
+updatedBy:currentUser.uid
+});
+
+await loadData();
+profitUnlocked=true;
+renderAll();
+notify("Profit Share reset successfully!");
+
+}catch(err){
+notify("Reset failed. Password verification required.");
+}
+};
+
+/* ===================================
+   ADD RECORDS
+=================================== */
+
+function memberOptions(){
+return records.members.map(m=>
+`<option value="${esc(m.id)}">${esc(m.name)}</option>`
+).join("");
+}
+
+window.openForm=type=>{
+currentForm=type;
+
+if(type!=="member"&&!records.members.length){
+notify("Add a member first.");
+navigate("members");
+return;
+}
+
+const definitions={
+member:[
+["name","Full Name","text"],
+["contact","Contact Number","tel"],
+["heads","Number of Heads","number"],
+["status","Status","select"]
+],
+contribution:[
+["memberId","Member","member"],
+["amount","Amount","number"],
+["date","Date","date"],
+["reference","Reference","text"],
+["remarks","Remarks","text"]
+],
+loan:[
+["memberId","Member","member"],
+["principal","Principal Amount","number"],
+["rate","Interest Rate (%)","number"],
+["term","Term (Months)","number"]
+],
+lineup:[
+["memberId","Member","member"],
+["amount","Amount","number"],
+["term","Term (Months)","number"],
+["releaseDate","Release Date","date"]
+],
+payment:[
+["memberId","Member","member"],
+["amount","Payment Amount","number"],
+["date","Payment Date","date"]
+]
+};
+
+$("modalTitle").textContent={
+member:"Add Member",
+contribution:"Record Contribution",
+loan:"Calculate Loan",
+lineup:"Create Line-Up",
+payment:"Record Payment"
+}[type];
+
+$("modalFields").innerHTML=definitions[type].map(([name,label,t])=>{
+let input;
+
+if(t==="member"){
+input=`<select name="${name}" required><option value="">Select Member</option>${memberOptions()}</select>`;
+}else if(t==="select"){
+input=`<select name="${name}"><option>Active</option><option>Inactive</option></select>`;
+}else{
+input=`<input name="${name}" type="${t}" ${t==="number"?'min="0" step=".01"':''} ${t==="date"?'value="'+new Date().toISOString().slice(0,10)+'"':''} required>`;
+}
+
+return `<label class="field">${label}${input}</label>`;
+}).join("");
+
+$("recordModal").showModal();
+};
+
+$("recordForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const o=Object.fromEntries(new FormData(e.target).entries());
+
+try{
+
+if(currentForm==="member"){
+
+o.heads=Number(o.heads||1);
+o.code="M"+String(records.members.length+1).padStart(3,"0");
+
+await addDoc(collection(db,"members"),o);
+
+}else{
+
+const m=records.members.find(x=>x.id===o.memberId);
+o.memberName=m?.name||"";
+
+if(currentForm==="contribution"){
+o.amount=Number(o.amount);
+await addDoc(collection(db,"contributions"),o);
+}
+
+if(currentForm==="loan"){
+
+o.principal=Number(o.principal);
+o.rate=Number(o.rate);
+o.term=Number(o.term);
+
+o.total=o.principal+(o.principal*o.rate/100*o.term/12);
+o.paid=0;
+o.status="Active";
+o.code="LN"+String(records.loans.length+1).padStart(3,"0");
+
+await addDoc(collection(db,"loans"),o);
+}
+
+if(currentForm==="lineup"){
+o.amount=Number(o.amount);
+o.term=Number(o.term);
+o.status="Waiting";
+await addDoc(collection(db,"lineup"),o);
+}
+
+if(currentForm==="payment"){
+
+o.amount=Number(o.amount);
+
+if(o.amount<=0)throw Error("Enter a valid payment.");
+
+const loan=records.loans.find(
+x=>x.memberId===o.memberId&&x.status==="Active"
+);
+
+if(!loan)throw Error("No active loan found for this member.");
+
+const paid=Number(loan.paid||0)+o.amount;
+
+if(paid>Number(loan.total)){
+throw Error("Payment exceeds loan balance.");
+}
+
+await addDoc(collection(db,"payments"),{
+...o,loanId:loan.id
+});
+
+await updateDoc(doc(db,"loans",loan.id),{
+paid,
+status:paid>=Number(loan.total)?"Paid":"Active"
+});
+}
+}
+
+$("recordModal").close();
+e.target.reset();
+
+await loadData();
+notify("Record saved successfully!");
+
+}catch(err){
+notify(err.message);
+}
+});
+
+/* ===================================
+   EXPORT CSV AND BACKUP
+=================================== */
+
+function download(filename,content,type){
+const blob=new Blob([content],{type});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download=filename;
+a.click();
+
+URL.revokeObjectURL(url);
+}
+
+window.exportCSV=()=>{
+
+const sections=[
+["MEMBERS"],
+["ID","Name","Contact","Heads","Status"],
+...records.members.map(x=>[
+x.code,x.name,x.contact,x.heads,x.status
+]),
+[""],["CONTRIBUTIONS"],
+["Date","Member","Amount","Reference","Remarks"],
+...records.contributions.map(x=>[
+x.date,x.memberName,x.amount,x.reference,x.remarks
+]),
+[""],["LOANS"],
+["ID","Member","Principal","Rate","Term","Total","Paid","Status"],
+...records.loans.map(x=>[
+x.code,x.memberName,x.principal,x.rate,
+x.term,x.total,x.paid,x.status
+]),
+[""],["LINE-UP"],
+["Member","Amount","Term","Release Date","Status"],
+...records.lineup.map(x=>[
+x.memberName,x.amount,x.term,x.releaseDate,x.status
+])
+];
+
+const csv=sections.map(row=>
+row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
+).join("\r\n");
+
+download(
+"Paluwagan-Report.csv",
+"\uFEFF"+csv,
+"text/csv;charset=utf-8"
+);
+
+notify("CSV report downloaded.");
+};
+
+window.backupData=()=>{
+const data={
+exportedAt:new Date().toISOString(),
+members:records.members,
+contributions:records.contributions,
+loans:records.loans,
+lineup:records.lineup,
+payments:records.payments,
+settings
+};
+
+download(
+"Paluwagan-Backup.json",
+JSON.stringify(data,null,2),
+"application/json"
+);
+
+notify("Backup downloaded.");
+};
+
+/* ===================================
+   PRINT
+=================================== */
+
+function printWindow(title,body){
+
+const w=window.open("","_blank");
+
+if(!w){
+notify("Please allow pop-ups to print.");
+return;
+}
+
+w.document.write(`
+<!doctype html>
+<html>
+<head>
+<title>${esc(title)}</title>
+<style>
+body{font:14px Arial;padding:30px;color:#17233c}
+h1{color:#12478c}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{border:1px solid #ddd;padding:9px;text-align:left}
+</style>
+</head>
+<body>
+${body}
+<script>
+window.onload=()=>window.print();
+<\/script>
+</body>
+</html>
+`);
+
+w.document.close();
+}
+
+window.printReceipt=()=>{
+
+if(!records.contributions.length){
+notify("No contribution receipt to print yet.");
+return;
+}
+
+const c=[...records.contributions].sort(
+(a,b)=>(b.date||"").localeCompare(a.date||"")
+)[0];
+
+printWindow("Contribution Receipt",`
+<h1>${esc(settings.general?.groupName||"Paluwagan")}</h1>
+<h2>Contribution Receipt</h2>
+<hr>
+<p><b>Member:</b> ${esc(c.memberName)}</p>
+<p><b>Date:</b> ${esc(c.date)}</p>
+<p><b>Reference:</b> ${esc(c.reference)}</p>
+<h2>Amount: ${peso(c.amount)}</h2>
+<p>Remarks: ${esc(c.remarks)}</p>
+<hr>
+<p>Received by: Administrator</p>
+`);
+};
+
+window.printReport=()=>{
+
+const body=`
+<h1>${esc(settings.general?.groupName||"Paluwagan")}</h1>
+<h2>Management Report</h2>
+<p>Total Members: ${records.members.length}</p>
+<p>Total Contributions: ${peso(
+records.contributions.reduce((s,x)=>s+Number(x.amount||0),0)
+)}</p>
+<h3>Members</h3>
+<table>
+<tr><th>Name</th><th>Contact</th><th>Status</th></tr>
+${records.members.map(x=>`
+<tr><td>${esc(x.name)}</td><td>${esc(x.contact)}</td><td>${esc(x.status)}</td></tr>
+`).join("")}
+</table>
+<h3>Contributions</h3>
+<table>
+<tr><th>Date</th><th>Member</th><th>Amount</th></tr>
+${records.contributions.map(x=>`
+<tr><td>${esc(x.date)}</td><td>${esc(x.memberName)}</td><td>${peso(x.amount)}</td></tr>
+`).join("")}
+</table>
+`;
+
+printWindow("Paluwagan Report",body);
+};
+
+</script>
+</body>
+</html>
