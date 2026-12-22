@@ -1805,8 +1805,26 @@ renderFAQ();
 
 document.getElementById("faqSearch")?.addEventListener("input",renderFAQ);
 
-document.getElementById("faqList")?.addEventListener("click",function(e){
+document.getElementById("faqList")?.addEventListener("click", function(e){
 
+  const question = e.target.closest(".faq-question");
+
+  if(!question) return;
+
+  const item = question.closest(".faq-item");
+
+  if(!item) return;
+
+  item.classList.toggle("open");
+
+  const symbol = question.querySelector("span:last-child");
+
+  if(symbol){
+    symbol.textContent = item.classList.contains("open") ? "−" : "+";
+  }
+
+});
+  
 const question = e.target.closest(".faq-question");
 
 if(!question) return;
